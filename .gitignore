@@ -1,0 +1,29 @@
+# PlatformIO & IDE
+.pio/
+**/.pio/
+.vscode/
+**/.vscode/
+
+# Node / Companion App
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+
+# Secrets & Credentials (NEVER commit)
+**/config.h
+config.h
+**/config.json
+config.json
+.env
+**/.env
+.cache_deck/
+.cache
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
