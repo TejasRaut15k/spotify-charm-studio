@@ -28,23 +28,27 @@ A portable **Spotify Now Playing Bag Charm** powered by an **ESP32** and a **2.4
 ---
 
 ## What It Does
-- **Live Spotify Display:** Shows track title, artist, album art, and progress on the `240×320` TFT over Wi-Fi.
-- **BLE Phone Remote:** Control Play/Pause, Next, and Previous straight from your phone.
-- **Hotspot Switcher:** Scan and save Wi-Fi / hotspot networks over BLE — no USB needed.
-- **Theme Packs:** Pick from 7 presets or customize colors live on both app and Charm.
-- **Standby Clock:** Displays time and date automatically when Spotify is idle or offline.
-- **PIN Lock:** Protects BLE commands with a 4-digit PIN (default `1234`).
+- **Standalone Wi-Fi Player:** Connects straight to your phone's hotspot or home Wi-Fi, fetches live Spotify track info and 300×300 album artwork, and renders an iOS-inspired dark interface on the `240×320` TFT.
+- **Wireless Phone Control (BLE):** Control Play/Pause, Next, and Previous right from your phone with zero extra hardware buttons.
+- **Hotspot Switcher:** Scan nearby Wi-Fi networks and save Primary/Secondary hotspots directly to ESP32 flash (`Preferences`) — switch phones or Wi-Fi anytime without a PC.
+- **Theme Packs & Custom Theme Builder:** Pick from **7 built-in Theme Packs** (`iOS Dark`, `AMOLED Neon`, `Midnight Violet`, `Sunset Synth`, `Paper Light`, `Ocean Deep`, `Emerald Forest`) or design a **Custom Theme** (Background, Card, Text, Accent) that updates both the app and the Charm display live.
+- **Standby Clock:** Automatically shows a clean `HH:MM AM/PM` clock and date whenever Spotify is idle or offline (synced via NTP and your phone's local timezone over BLE).
+- **PIN Lock Protection:** Commands require a **4-digit Charm PIN** (default `1234`), and unauthenticated connections are kicked automatically after 15 seconds.
 
 ---
 
-## How to Pair & Use
-1. **Power on** the ESP32 — it broadcasts Bluetooth as **`SpotifyCharm`**.
-2. **Open** [SpotifyCharm Studio](https://tejasraut15k.github.io/spotify-charm-studio/) in Android Chrome (tap **Install** for offline use).
-3. **Tap Pair Charm** → select **`SpotifyCharm`** (unlocks with PIN `1234` and syncs time & track).
-4. **Add Wi-Fi:** Open **Hotspot** → scan or type your network + password → **Save to Slot 1 & Connect**.
-5. **Customize:** Use **Theme** for colors/clock settings and **Status** for diagnostics or changing your PIN.
-
-> *Stuck pairing?* Hold **`BOOT`** (`GPIO 0`) for **2s** to kick connected devices and re-pair.
+## How to Pair & Use (Zero-USB Daily Workflow)
+1. **Power the Charm:** Plug your ESP32 into any powerbank, USB charger, or battery. After the creator splash screen, it starts broadcasting Bluetooth as **`SpotifyCharm`**.
+2. **Open the App:** Launch **SpotifyCharm Studio** on your Android phone (or open the [website link](https://tejasraut15k.github.io/spotify-charm-studio/) in Chrome).
+3. **Pair Over Bluetooth:**
+   - Tap **Pair Charm** in the top-right corner and select **`SpotifyCharm`**.
+   - The app automatically authenticates with your saved PIN (`1234` default) and syncs your phone's local time and current track/artwork.
+4. **Switch Hotspots Anytime:**
+   - Open the **Hotspot** tab → tap **Scan Nearby** (or type your network name) → enter the password → tap **Save to Slot 1 & Connect**.
+5. **Customize & Secure:**
+   - Use **Theme** to switch Theme Packs, build custom colors, adjust scroll/refresh speed, or toggle Standby Clock.
+   - Use **Status** to view Wi-Fi RSSI, IP, Spotify API status, and change your 4-digit **Charm PIN**.
+   - *Tip:* If another device stays connected, hold the Charm's **`BOOT`** button (`GPIO 0`) for **2 seconds** to kick connected devices and re-pair.
 
 ---
 
