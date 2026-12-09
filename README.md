@@ -5,8 +5,21 @@
 A portable **Spotify Now Playing Bag Charm** powered by an **ESP32** and a **2.4" 240×320 SPI TFT** (`320×240` Landscape) paired with an **Offline-Capable Android Companion App** over Bluetooth Low Energy (**BLE**).
 
 <p align="center">
-  <img src="docs/images/display_photo.jpg" alt="Spotify Back Charm on 2.4-inch 240x320 SPI TFT" width="520" />
+  <img src="docs/images/display_photo.jpg" alt="SpotifyCharm Studio Now Playing on 2.4-inch 240x320 SPI TFT" width="520" />
 </p>
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/images/standby_clock.jpg" alt="Standby Clock Mode on 2.4-inch TFT" width="100%" /><br/>
+      <sub><b>Standby Clock Mode (Idle / Offline)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/images/display_heatwaves.jpg" alt="SpotifyCharm Studio Now Playing Album Art" width="100%" /><br/>
+      <sub><b>Live Track Sync & Album Art</b></sub>
+    </td>
+  </tr>
+</table>
 
 ## Live Companion App
 - **Open on Android Chrome:** **[https://tejasraut15k.github.io/spotify-charm-studio/](https://tejasraut15k.github.io/spotify-charm-studio/)**
@@ -131,7 +144,7 @@ spotify-charm-studio/
 │   ├── index.html             # HTML entry
 │   ├── package.json           # Node dependencies & build scripts
 │   └── vite.config.js         # Vite + Workbox offline PWA config
-├── docs/images/               # Hardware display showcase photo
+├── docs/images/               # Hardware showcase photos (Now Playing & Standby Clock)
 ├── .github/workflows/         # Auto-deploys companion-app to GitHub Pages
 └── setup.bat                  # Windows 1-click setup & flash script
 ```
