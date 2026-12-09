@@ -75,13 +75,25 @@ A portable **Spotify Now Playing Bag Charm** powered by an **ESP32** and a **2.4
 
 ---
 
-## First-Time Flash (One-Time USB Step)
+## Build & Flash BLE Firmware (One-Time USB Step)
 
-Run **`setup.bat`** on Windows (one-click install + flash + local launch), or upload with PlatformIO:
+This repository includes the full ESP32 BLE firmware source (`src/main.cpp` + `platformio.ini`) and the Android Companion PWA source (`companion-app/src/`).
+
+Run **`setup.bat`** on Windows (one-click app install + firmware flash + local launch), or build manually:
+
+### 1. Build & Flash ESP32 BLE Firmware
+Open the repository root directly in VS Code with **PlatformIO**, or run:
 ```bash
-pio run -t upload -d firmware
+pio run -t upload
 ```
-After flashing once, unplug from USB and manage Wi-Fi, Theme Packs, and Standby Clock wirelessly from the Android app.
+After flashing once, unplug from USB and manage Wi-Fi, Theme Packs, PIN, and Standby Clock wirelessly from the Android app.
+
+### 2. Build Companion Web App (Optional Local Build)
+```bash
+cd companion-app
+npm install
+npm run build
+```
 
 ---
 
@@ -107,12 +119,18 @@ After flashing once, unplug from USB and manage Wi-Fi, Theme Packs, and Standby 
 
 ```text
 spotify-charm-studio/
-├── firmware/                  # ESP32 PlatformIO project (Wi-Fi + NimBLE + NVS + TFT UI)
-│   ├── platformio.ini         # 2.4" 240x320 ST7789 flags, min_spiffs partition, NimBLE
-│   └── src/main.cpp           # Display engine, Theme Packs, Standby Clock, BLE & NVS
+├── src/
+│   └── main.cpp               # ESP32 BLE firmware: display engine, Theme Packs, Standby Clock, NimBLE & NVS
+├── platformio.ini             # Root PlatformIO config (2.4" 240x320 ST7789, min_spiffs partition, NimBLE)
 ├── companion-app/             # Offline Android PWA (React + Vite + Web Bluetooth)
 │   ├── src/App.jsx            # Splash, Remote, Hotspot Switcher, Theme Builder, Status/PIN
-│   └── src/ble/charmBle.js    # Chunked Web Bluetooth GATT client with retry queue
+│   ├── src/ble/charmBle.js    # Chunked Web Bluetooth GATT client with retry queue
+│   ├── src/main.jsx           # PWA entry + service worker registration
+│   ├── src/styles.css         # Studio theme styling
+│   ├── public/charm-icon.svg  # App & PWA icon
+│   ├── index.html             # HTML entry
+│   ├── package.json           # Node dependencies & build scripts
+│   └── vite.config.js         # Vite + Workbox offline PWA config
 ├── docs/images/               # Hardware display showcase photo
 ├── .github/workflows/         # Auto-deploys companion-app to GitHub Pages
 └── setup.bat                  # Windows 1-click setup & flash script

@@ -39,13 +39,13 @@ echo [3/4] Checking PlatformIO for ESP32 firmware...
 set "PIO_EXE=%USERPROFILE%\.platformio\penv\Scripts\platformio.exe"
 if exist "!PIO_EXE!" (
   echo Flashing ESP32 firmware via PlatformIO...
-  "!PIO_EXE!" run -t upload -d firmware
+  "!PIO_EXE!" run -t upload
 ) else (
   where pio >nul 2>&1
   if not errorlevel 1 (
-    pio run -t upload -d firmware
+    pio run -t upload
   ) else (
-    echo [INFO] PlatformIO CLI not found - open firmware\ in VS Code PlatformIO to upload.
+    echo [INFO] PlatformIO CLI not found - open this folder in VS Code PlatformIO to upload.
   )
 )
 
